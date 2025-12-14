@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Respiratory Disease Detection System</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        h1 {
+            color: #4CC9F0;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #8ECAE6;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .patent-badge {
+            display: inline-block;
+            background: linear-gradient(45deg, #FF006E, #8338EC);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+        
+        button {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(45deg, #2E86AB, #4CC9F0);
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 200px;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(76, 201, 240, 0.3);
+        }
+        
+        button.emergency {
+            background: linear-gradient(45deg, #FF006E, #FB5607);
+        }
+        
+        button.success {
+            background: linear-gradient(45deg, #2A9D8F, #2E86AB);
+        }
+        
+        button.warning {
+            background: linear-gradient(45deg, #F4A261, #E76F51);
+        }
+        
+        button.danger {
+            background: linear-gradient(45deg, #E63946, #9D0208);
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-title {
+            color: #4CC9F0;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .visualization {
+            height: 300px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #8ECAE6;
+        }
+        
+        .sensor-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .sensor {
+            text-align: center;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        
+        .sensor-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #4CC9F0;
+            margin: 10px 0;
+        }
+        
+        .diagnosis-box {
+            background: rgba(46, 134, 171, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .diagnosis-title {
+            font-size: 1.8rem;
+            color: #4CC9F0;
+            margin-bottom: 10px;
+        }
+        
+        .confidence {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+        }
+        
+        .confidence-bar {
+            flex-grow: 1;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 0 15px;
+        }
+        
+        .confidence-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #2A9D8F, #4CC9F0);
+            border-radius: 5px;
+            transition: width 1s ease;
+        }
+        
+        .recommendations {
+            background: rgba(251, 86, 7, 0.1);
+            border-left: 4px solid #FB5607;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .alert {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            background: linear-gradient(45deg, #FF006E, #FB5607);
+            color: white;
+            z-index: 1000;
+            display: none;
+            animation: slideIn 0.5s;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .status {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        
+        .status-normal { background: #2A9D8F; }
+        .status-warning { background: #F4A261; animation: blink 1s infinite; }
+        .status-danger { background: #E63946; animation: blink 0.5s infinite; }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Advanced Respiratory Disease Detection System</h1>
+            <div class="subtitle">Patent-Pending AI Technology for Early Disease Detection</div>
+            <div class="patent-badge">📜 Patent Pending #RESP2024-001</div>
+        </header>
+        
+        <div class="alert" id="alertBox">
+            <strong id="alertTitle">Alert</strong>
+            <p id="alertMessage"></p>
+            <button onclick="dismissAlert()" style="margin-top: 10px; padding: 5px 15px; background: white; color: #FF006E;">Dismiss</button>
+        </div>
+        
+        <div class="controls">
+            <button onclick="analyze('normal')" class="success">
+                <span>🟢</span> Analyze Normal
+            </button>
+            <button onclick="analyze('asthma')" class="warning">
+                <span>🌬️</span> Analyze Asthma
+            </button>
+            <button onclick="analyze('pneumonia')" class="danger">
+                <span>🦠</span> Analyze Pneumonia
+            </button>
+            <button onclick="analyze('copd')" class="danger">
+                <span>🫁</span> Analyze COPD
+            </button>
+            <button onclick="checkEmergency()" class="emergency">
+                <span>🚨</span> Emergency Check
+            </button>
+        </div>
+        
+        <div class="dashboard">
+            <div class="card">
+                <div class="card-title">Real-time Monitoring</div>
+                <div class="visualization" id="waveformViz">
+                    Waveform visualization will appear here
+                </div>
+                <div class="sensor-grid">
+                    <div class="sensor">
+                        <div>🌡️ Temperature</div>
+                        <div class="sensor-value" id="temp">--</div>
+                        <div>°C</div>
+                    </div>
+                    <div class="sensor">
+                        <div>💧 Humidity</div>
+                        <div class="sensor-value" id="humidity">--</div>
+                        <div>%</div>
+                    </div>
+                    <div class="sensor">
+                        <div>🌬️ Air Quality</div>
+                        <div class="sensor-value" id="airQuality">--</div>
+                        <div>/100</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">Disease Diagnosis</div>
+                <div class="diagnosis-box">
+                    <div class="diagnosis-title" id="diagnosis">Waiting for analysis...</div>
+                    <div class="confidence">
+                        <span>Confidence:</span>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" id="confidenceBar" style="width: 0%"></div>
+                        </div>
+                        <span id="confidenceValue">0%</span>
+                    </div>
+                    <div style="margin: 15px 0;">
+                        <span class="status" id="statusIndicator"></span>
+                        Severity: <span id="severity">--</span>
+                    </div>
+                    <div class="recommendations" id="recommendations">
+                        Start analysis to see recommendations
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-title">System Information</div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+                <div>
+                    <h3>🩺 Diseases Detected</h3>
+                    <ul style="margin-top: 10px; padding-left: 20px;">
+                        <li>Pneumonia (Crackles detection)</li>
+                        <li>Asthma (Wheezing pattern)</li>
+                        <li>COPD (Chronic obstruction)</li>
+                        <li>Bronchitis (Productive cough)</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>📊 Patent Features</h3>
+                    <ul style="margin-top: 10px; padding-left: 20px;">
+                        <li>Multi-modal sensor fusion</li>
+                        <li>Real-time progression prediction</li>
+                        <li>Cross-disease correlation</li>
+                        <li>Environmental impact analysis</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>🏥 Clinical Benefits</h3>
+                    <ul style="margin-top: 10px; padding-left: 20px;">
+                        <li>Early disease detection</li>
+                        <li>Reduced hospitalizations</li>
+                        <li>Personalized monitoring</li>
+                        <li>Emergency alert system</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentDiagnosis = 'Normal';
+        let currentConfidence = 0;
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            startRealtimeUpdates();
+            updateStatusIndicator('normal');
+        });
+        
+        function analyze(sampleType) {
+            const button = event.target.closest('button');
+            const originalText = button.innerHTML;
+            
+            button.innerHTML = '<span>⏳</span> Analyzing...';
+            button.disabled = true;
+            
+            // Show analyzing status
+            document.getElementById('diagnosis').textContent = 'Analyzing...';
+            document.getElementById('statusIndicator').className = 'status status-warning';
+            
+            fetch(`/analyze/${sampleType}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        updateDiagnosis(data.diagnosis);
+                        updateSensors(data.sensor_data);
+                        updateWaveform(data.waveform);
+                        
+                        // Show success message
+                        showAlert('✅ Analysis Complete', `Successfully analyzed ${sampleType} pattern`, 'success');
+                        
+                        // Update status indicator
+                        updateStatusIndicator(sampleType);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    showAlert('❌ Error', 'Failed to analyze audio sample', 'error');
+                })
+                .finally(() => {
+                    button.innerHTML = originalText;
+                    button.disabled = false;
+                });
+        }
+        
+        function checkEmergency() {
+            fetch('/emergency_check')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.emergency) {
+                        showAlert('🚨 EMERGENCY', data.message, 'emergency');
+                    } else {
+                        showAlert('⚠️ Status Check', data.message, data.message.includes('Warning') ? 'warning' : 'success');
+                    }
+                    
+                    // Update recommendations
+                    document.getElementById('recommendations').innerHTML = 
+                        data.actions.map(action => `<div>• ${action}</div>`).join('');
+                });
+        }
+        
+        function updateDiagnosis(diagnosis) {
+            document.getElementById('diagnosis').textContent = diagnosis.primary_diagnosis;
+            document.getElementById('severity').textContent = diagnosis.severity;
+            document.getElementById('confidenceValue').textContent = 
+                Math.round(diagnosis.confidence * 100) + '%';
+            document.getElementById('confidenceBar').style.width = 
+                (diagnosis.confidence * 100) + '%';
+            
+            // Update recommendations
+            if (diagnosis.recommendations) {
+                document.getElementById('recommendations').innerHTML = 
+                    diagnosis.recommendations.map(rec => `<div>• ${rec}</div>`).join('');
+            }
+            
+            currentDiagnosis = diagnosis.primary_diagnosis;
+            currentConfidence = diagnosis.confidence;
+        }
+        
+        function updateSensors(sensorData) {
+            if (sensorData) {
+                document.getElementById('temp').textContent = sensorData.temperature || '--';
+                document.getElementById('humidity').textContent = sensorData.humidity || '--';
+                document.getElementById('airQuality').textContent = sensorData.air_quality || '--';
+            }
+        }
+        
+        function updateWaveform(waveformData) {
+            const time = Array.from({length: waveformData.length}, (_, i) => i);
+            
+            const trace = {
+                x: time,
+                y: waveformData,
+                type: 'scatter',
+                mode: 'lines',
+                line: {color: '#4CC9F0', width: 3},
+                fill: 'tozeroy',
+                fillcolor: 'rgba(76, 201, 240, 0.2)'
+            };
+            
+            const layout = {
+                title: 'Breathing Pattern Waveform',
+                paper_bgcolor: 'rgba(0,0,0,0)',
+                plot_bgcolor: 'rgba(0,0,0,0)',
+                font: {color: '#8ECAE6'},
+                xaxis: {title: 'Time'},
+                yaxis: {title: 'Amplitude', range: [-1, 1]},
+                height: 280,
+                margin: {l: 50, r: 30, t: 40, b: 40}
+            };
+            
+            Plotly.newPlot('waveformViz', [trace], layout);
+        }
+        
+        function updateStatusIndicator(disease) {
+            const indicator = document.getElementById('statusIndicator');
+            
+            if (disease === 'normal') {
+                indicator.className = 'status status-normal';
+            } else if (disease === 'asthma') {
+                indicator.className = 'status status-warning';
+            } else {
+                indicator.className = 'status status-danger';
+            }
+        }
+        
+        function startRealtimeUpdates() {
+            // Update sensors every 2 seconds
+            setInterval(() => {
+                fetch('/realtime_data')
+                    .then(response => response.json())
+                    .then(data => {
+                        updateSensors(data.sensors);
+                    });
+            }, 2000);
+        }
+        
+        function showAlert(title, message, type) {
+            const alertBox = document.getElementById('alertBox');
+            const alertTitle = document.getElementById('alertTitle');
+            const alertMessage = document.getElementById('alertMessage');
+            
+            // Set colors based on type
+            if (type === 'emergency') {
+                alertBox.style.background = 'linear-gradient(45deg, #FF006E, #FB5607)';
+            } else if (type === 'warning') {
+                alertBox.style.background = 'linear-gradient(45deg, #F4A261, #E76F51)';
+            } else if (type === 'success') {
+                alertBox.style.background = 'linear-gradient(45deg, #2A9D8F, #2E86AB)';
+            } else {
+                alertBox.style.background = 'linear-gradient(45deg, #2E86AB, #4CC9F0)';
+            }
+            
+            alertTitle.textContent = title;
+            alertMessage.textContent = message;
+            alertBox.style.display = 'block';
+            
+            // Auto-dismiss after 5 seconds
+            setTimeout(() => {
+                alertBox.style.display = 'none';
+            }, 5000);
+        }
+        
+        function dismissAlert() {
+            document.getElementById('alertBox').style.display = 'none';
+        }
+        
+        // Create initial waveform
+        function createInitialWaveform() {
+            const time = Array.from({length: 100}, (_, i) => i);
+            const wave = time.map(t => 0.3 * Math.sin(t * 0.1));
+            updateWaveform(wave);
+        }
+        
+        // Initialize
+        createInitialWaveform();
+    </script>
+</body>
+</html>
