@@ -429,3 +429,4 @@ class DiseasePredictor:
             'alert_count': len([h for h in self.history if h['disease'] != 'Normal']),
             'stability': 'Good' if self.current_disease == 'Normal' else 'Requires monitoring'
         }
+        

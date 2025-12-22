@@ -1,10 +1,10 @@
+<!-- templates/index.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Respiratory Disease Detection System</title>
-    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <title>Advanced Respiratory Disease Detection System</title>
     <style>
         * {
             margin: 0;
@@ -14,137 +14,110 @@
         }
         
         body {
-            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            background: linear-gradient(135deg, #0c2461, #1e3799);
             color: white;
             min-height: 100vh;
             padding: 20px;
         }
         
         .container {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
         }
         
-        header {
+        .header {
             text-align: center;
             margin-bottom: 30px;
             padding: 20px;
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255, 0.1);
             border-radius: 15px;
             backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
         }
         
-        h1 {
-            color: #4CC9F0;
+        .header h1 {
             font-size: 2.5rem;
             margin-bottom: 10px;
+            background: linear-gradient(45deg, #4facfe, #00f2fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
         
-        .subtitle {
-            color: #8ECAE6;
+        .header h2 {
             font-size: 1.2rem;
-            margin-bottom: 20px;
+            color: #a5b1c2;
+            margin-bottom: 15px;
         }
         
-        .patent-badge {
-            display: inline-block;
-            background: linear-gradient(45deg, #FF006E, #8338EC);
-            color: white;
-            padding: 8px 20px;
-            border-radius: 25px;
-            font-weight: bold;
-            animation: pulse 2s infinite;
-        }
-        
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-            100% { transform: scale(1); }
-        }
-        
-        .controls {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 30px;
-            justify-content: center;
-        }
-        
-        button {
-            padding: 15px 25px;
-            border: none;
+        .patient-info {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 15px;
             border-radius: 10px;
-            background: linear-gradient(45deg, #2E86AB, #4CC9F0);
-            color: white;
-            font-size: 1.1rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            min-width: 200px;
-        }
-        
-        button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(76, 201, 240, 0.3);
-        }
-        
-        button.emergency {
-            background: linear-gradient(45deg, #FF006E, #FB5607);
-        }
-        
-        button.success {
-            background: linear-gradient(45deg, #2A9D8F, #2E86AB);
-        }
-        
-        button.warning {
-            background: linear-gradient(45deg, #F4A261, #E76F51);
-        }
-        
-        button.danger {
-            background: linear-gradient(45deg, #E63946, #9D0208);
+            display: inline-block;
+            margin-top: 10px;
         }
         
         .dashboard {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 20px;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
             margin-bottom: 30px;
         }
         
-        .card {
-            background: rgba(255, 255, 255, 0.05);
+        .panel {
+            background: rgba(255, 255, 255, 0.1);
             border-radius: 15px;
             padding: 25px;
             backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: transform 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease;
         }
         
-        .card:hover {
+        .panel:hover {
             transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.3);
         }
         
-        .card-title {
-            color: #4CC9F0;
+        .panel h3 {
             font-size: 1.5rem;
             margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            color: #4facfe;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
         
-        .visualization {
-            height: 300px;
-            background: rgba(0, 0, 0, 0.2);
-            border-radius: 10px;
+        .disease-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
             margin-bottom: 20px;
+        }
+        
+        .btn {
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #8ECAE6;
+            gap: 10px;
+        }
+        
+        .btn-normal { background: linear-gradient(45deg, #2ecc71, #27ae60); color: white; }
+        .btn-asthma { background: linear-gradient(45deg, #f39c12, #e67e22); color: white; }
+        .btn-pneumonia { background: linear-gradient(45deg, #e74c3c, #c0392b); color: white; }
+        .btn-copd { background: linear-gradient(45deg, #8e44ad, #9b59b6); color: white; }
+        .btn-emergency { background: linear-gradient(45deg, #ff3838, #ff0000); color: white; }
+        .btn-monitor { background: linear-gradient(45deg, #3498db, #2980b9); color: white; }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
         }
         
         .sensor-grid {
@@ -154,389 +127,529 @@
             margin-top: 20px;
         }
         
-        .sensor {
-            text-align: center;
-            padding: 15px;
+        .sensor-card {
             background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
             border-radius: 10px;
+            text-align: center;
         }
         
         .sensor-value {
-            font-size: 2rem;
+            font-size: 1.8rem;
             font-weight: bold;
-            color: #4CC9F0;
             margin: 10px 0;
         }
         
-        .diagnosis-box {
-            background: rgba(46, 134, 171, 0.2);
-            padding: 20px;
+        .waveform-container {
+            background: rgba(0, 0, 0, 0.2);
             border-radius: 10px;
-            margin-top: 20px;
+            padding: 20px;
+            height: 300px;
+            position: relative;
+            overflow: hidden;
         }
         
-        .diagnosis-title {
-            font-size: 1.8rem;
-            color: #4CC9F0;
+        .waveform {
+            width: 100%;
+            height: 200px;
+            position: relative;
+        }
+        
+        canvas {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .results {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            min-height: 200px;
+        }
+        
+        .result-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
             margin-bottom: 10px;
         }
         
         .confidence {
-            display: flex;
-            align-items: center;
-            margin: 15px 0;
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-left: 10px;
         }
         
-        .confidence-bar {
-            flex-grow: 1;
-            height: 10px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 5px;
-            overflow: hidden;
-            margin: 0 15px;
-        }
+        .high { background: #2ecc71; }
+        .medium { background: #f39c12; }
+        .low { background: #e74c3c; }
         
-        .confidence-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #2A9D8F, #4CC9F0);
-            border-radius: 5px;
-            transition: width 1s ease;
-        }
-        
-        .recommendations {
-            background: rgba(251, 86, 7, 0.1);
-            border-left: 4px solid #FB5607;
-            padding: 15px;
-            margin-top: 20px;
-            border-radius: 0 10px 10px 0;
-        }
-        
-        .alert {
+        .alerts {
             position: fixed;
             top: 20px;
             right: 20px;
-            padding: 20px;
-            border-radius: 10px;
-            background: linear-gradient(45deg, #FF006E, #FB5607);
-            color: white;
             z-index: 1000;
-            display: none;
-            animation: slideIn 0.5s;
+            max-width: 400px;
         }
         
-        @keyframes slideIn {
-            from { transform: translateX(100%); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
+        .alert {
+            background: linear-gradient(45deg, #ff3838, #ff0000);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            animation: pulse 2s infinite;
         }
         
-        .status {
-            display: inline-block;
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 56, 56, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 56, 56, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 56, 56, 0); }
+        }
+        
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        
+        .status-dot {
             width: 12px;
             height: 12px;
             border-radius: 50%;
-            margin-right: 10px;
         }
         
-        .status-normal { background: #2A9D8F; }
-        .status-warning { background: #F4A261; animation: blink 1s infinite; }
-        .status-danger { background: #E63946; animation: blink 0.5s infinite; }
+        .status-stable { background: #2ecc71; }
+        .status-warning { background: #f39c12; }
+        .status-critical { background: #e74c3c; }
         
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.5; }
+        .patient-status {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+        }
+        
+        .status-card {
+            text-align: center;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            min-width: 120px;
+        }
+        
+        .status-value {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .recommendations {
+            margin-top: 20px;
+        }
+        
+        .recommendation {
+            background: rgba(52, 152, 219, 0.2);
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            border-left: 4px solid #3498db;
         }
     </style>
+    <script src="https://cdn.socket.io/4.5.0/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
     <div class="container">
-        <header>
-            <h1>🚀 Advanced Respiratory Disease Detection System</h1>
-            <div class="subtitle">Patent-Pending AI Technology for Early Disease Detection</div>
-            <div class="patent-badge">📜 Patent Pending #RESP2024-001</div>
-        </header>
-        
-        <div class="alert" id="alertBox">
-            <strong id="alertTitle">Alert</strong>
-            <p id="alertMessage"></p>
-            <button onclick="dismissAlert()" style="margin-top: 10px; padding: 5px 15px; background: white; color: #FF006E;">Dismiss</button>
+        <div class="header">
+            <h1>🫁 Advanced Respiratory Disease Detection System</h1>
+            <h2>Patient-Pending AI Technology for Early Disease Detection</h2>
+            <div class="patient-info">
+                <strong>Patient Pending</strong> #<span id="patient-id">RESP2024-001</span>
+                <div id="patient-name">John Smith</div>
+            </div>
         </div>
         
-        <div class="controls">
-            <button onclick="analyze('normal')" class="success">
-                <span>🟢</span> Analyze Normal
-            </button>
-            <button onclick="analyze('asthma')" class="warning">
-                <span>🌬️</span> Analyze Asthma
-            </button>
-            <button onclick="analyze('pneumonia')" class="danger">
-                <span>🦠</span> Analyze Pneumonia
-            </button>
-            <button onclick="analyze('copd')" class="danger">
-                <span>🫁</span> Analyze COPD
-            </button>
-            <button onclick="checkEmergency()" class="emergency">
-                <span>🚨</span> Emergency Check
-            </button>
-        </div>
+        <div class="alerts" id="alerts-container"></div>
         
         <div class="dashboard">
-            <div class="card">
-                <div class="card-title">Real-time Monitoring</div>
-                <div class="visualization" id="waveformViz">
-                    Waveform visualization will appear here
+            <div class="panel">
+                <h3>🔍 Disease Analysis</h3>
+                <div class="disease-buttons">
+                    <button class="btn btn-normal" onclick="analyze('normal')">
+                        <span>📊</span> Analyze Normal
+                    </button>
+                    <button class="btn btn-asthma" onclick="analyze('asthma')">
+                        <span>🌬️</span> Analyze Asthma
+                    </button>
+                    <button class="btn btn-pneumonia" onclick="analyze('pneumonia')">
+                        <span>🤒</span> Analyze Pneumonia
+                    </button>
+                    <button class="btn btn-copd" onclick="analyze('copd')">
+                        <span>💨</span> Analyze COPD
+                    </button>
                 </div>
-                <div class="sensor-grid">
-                    <div class="sensor">
-                        <div>🌡️ Temperature</div>
-                        <div class="sensor-value" id="temp">--</div>
-                        <div>°C</div>
-                    </div>
-                    <div class="sensor">
-                        <div>💧 Humidity</div>
-                        <div class="sensor-value" id="humidity">--</div>
-                        <div>%</div>
-                    </div>
-                    <div class="sensor">
-                        <div>🌬️ Air Quality</div>
-                        <div class="sensor-value" id="airQuality">--</div>
-                        <div>/100</div>
+                
+                <button class="btn btn-emergency" onclick="emergencyCheck()" style="width: 100%; margin-bottom: 20px;">
+                    <span>🚨</span> Emergency Check
+                </button>
+                
+                <div class="patient-status" id="patient-status">
+                    <!-- Dynamic status will be inserted here -->
+                </div>
+                
+                <div class="results" id="analysis-results">
+                    <h4>Analysis Results</h4>
+                    <div id="results-content">
+                        <p>Select a disease to analyze or start real-time monitoring.</p>
                     </div>
                 </div>
             </div>
             
-            <div class="card">
-                <div class="card-title">Disease Diagnosis</div>
-                <div class="diagnosis-box">
-                    <div class="diagnosis-title" id="diagnosis">Waiting for analysis...</div>
-                    <div class="confidence">
-                        <span>Confidence:</span>
-                        <div class="confidence-bar">
-                            <div class="confidence-fill" id="confidenceBar" style="width: 0%"></div>
-                        </div>
-                        <span id="confidenceValue">0%</span>
+            <div class="panel">
+                <h3>📈 Real-time Monitoring</h3>
+                <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                    <button class="btn btn-monitor" onclick="startMonitoring('normal')">
+                        <span>▶️</span> Start Monitoring
+                    </button>
+                    <button class="btn" onclick="stopMonitoring()" style="background: #95a5a6;">
+                        <span>⏸️</span> Stop
+                    </button>
+                </div>
+                
+                <div class="waveform-container">
+                    <h4>Breathing Pattern Waveform</h4>
+                    <div class="waveform">
+                        <canvas id="waveformChart"></canvas>
                     </div>
-                    <div style="margin: 15px 0;">
-                        <span class="status" id="statusIndicator"></span>
-                        Severity: <span id="severity">--</span>
+                    <div id="breathing-stats" style="margin-top: 15px; text-align: center;">
+                        <div style="font-size: 1.2rem;">Breathing Rate: <span id="breath-rate">-</span> bpm</div>
+                        <div style="font-size: 1.2rem;">SpO₂: <span id="spo2-value">-</span>%</div>
                     </div>
-                    <div class="recommendations" id="recommendations">
-                        Start analysis to see recommendations
-                    </div>
+                </div>
+                
+                <div class="sensor-grid" id="sensor-grid">
+                    <!-- Sensor data will be dynamically inserted -->
                 </div>
             </div>
         </div>
         
-        <div class="card">
-            <div class="card-title">System Information</div>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
-                <div>
-                    <h3>🩺 Diseases Detected</h3>
-                    <ul style="margin-top: 10px; padding-left: 20px;">
-                        <li>Pneumonia (Crackles detection)</li>
-                        <li>Asthma (Wheezing pattern)</li>
-                        <li>COPD (Chronic obstruction)</li>
-                        <li>Bronchitis (Productive cough)</li>
-                    </ul>
-                </div>
-                <div>
-                    <h3>📊 Patent Features</h3>
-                    <ul style="margin-top: 10px; padding-left: 20px;">
-                        <li>Multi-modal sensor fusion</li>
-                        <li>Real-time progression prediction</li>
-                        <li>Cross-disease correlation</li>
-                        <li>Environmental impact analysis</li>
-                    </ul>
-                </div>
-                <div>
-                    <h3>🏥 Clinical Benefits</h3>
-                    <ul style="margin-top: 10px; padding-left: 20px;">
-                        <li>Early disease detection</li>
-                        <li>Reduced hospitalizations</li>
-                        <li>Personalized monitoring</li>
-                        <li>Emergency alert system</li>
-                    </ul>
-                </div>
+        <div class="panel">
+            <h3>💊 Recommendations & Actions</h3>
+            <div class="recommendations" id="recommendations">
+                <!-- Recommendations will be dynamically inserted -->
             </div>
         </div>
     </div>
 
     <script>
-        let currentDiagnosis = 'Normal';
-        let currentConfidence = 0;
+        // Socket.io connection
+        const socket = io();
+        let waveformChart = null;
+        let isMonitoring = false;
+        let currentPatientStatus = {};
         
-        // Initialize
-        document.addEventListener('DOMContentLoaded', function() {
-            startRealtimeUpdates();
-            updateStatusIndicator('normal');
-        });
-        
-        function analyze(sampleType) {
-            const button = event.target.closest('button');
-            const originalText = button.innerHTML;
-            
-            button.innerHTML = '<span>⏳</span> Analyzing...';
-            button.disabled = true;
-            
-            // Show analyzing status
-            document.getElementById('diagnosis').textContent = 'Analyzing...';
-            document.getElementById('statusIndicator').className = 'status status-warning';
-            
-            fetch(`/analyze/${sampleType}`)
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        updateDiagnosis(data.diagnosis);
-                        updateSensors(data.sensor_data);
-                        updateWaveform(data.waveform);
-                        
-                        // Show success message
-                        showAlert('✅ Analysis Complete', `Successfully analyzed ${sampleType} pattern`, 'success');
-                        
-                        // Update status indicator
-                        updateStatusIndicator(sampleType);
+        // Initialize Chart.js
+        function initWaveformChart() {
+            const ctx = document.getElementById('waveformChart').getContext('2d');
+            waveformChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: Array.from({length: 100}, (_, i) => i),
+                    datasets: [{
+                        label: 'Breathing Pattern',
+                        data: Array(100).fill(0.5),
+                        borderColor: '#4facfe',
+                        backgroundColor: 'rgba(79, 172, 254, 0.1)',
+                        borderWidth: 2,
+                        tension: 0.4,
+                        fill: true,
+                        pointRadius: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: {
+                        duration: 0
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        x: {
+                            display: false
+                        },
+                        y: {
+                            min: 0,
+                            max: 1,
+                            display: false
+                        }
                     }
-                })
-                .catch(error => {
-                    console.error('Error:', error);
-                    showAlert('❌ Error', 'Failed to analyze audio sample', 'error');
-                })
-                .finally(() => {
-                    button.innerHTML = originalText;
-                    button.disabled = false;
-                });
+                }
+            });
         }
         
-        function checkEmergency() {
-            fetch('/emergency_check')
-                .then(response => response.json())
-                .then(data => {
-                    if (data.emergency) {
-                        showAlert('🚨 EMERGENCY', data.message, 'emergency');
+        // Update sensor grid
+        function updateSensorGrid(sensorData) {
+            const grid = document.getElementById('sensor-grid');
+            const sensors = [
+                { name: '🌡️ Temperature', value: sensorData.temperature, unit: '°C' },
+                { name: '💧 Humidity', value: sensorData.humidity, unit: '%' },
+                { name: '🌫️ Air Quality', value: sensorData.air_quality, unit: '' },
+                { name: '💨 Peak Flow', value: sensorData.peak_flow, unit: 'L/min' },
+                { name: '❤️ Heart Rate', value: sensorData.heart_rate, unit: 'bpm' },
+                { name: '⏱️ FEV1/FVC', value: sensorData.fev1_fvc, unit: '' }
+            ];
+            
+            grid.innerHTML = sensors.map(sensor => `
+                <div class="sensor-card">
+                    <div>${sensor.name}</div>
+                    <div class="sensor-value">${sensor.value}${sensor.unit}</div>
+                </div>
+            `).join('');
+        }
+        
+        // Update patient status
+        function updatePatientStatus(status) {
+            currentPatientStatus = status;
+            const container = document.getElementById('patient-status');
+            
+            container.innerHTML = `
+                <div class="status-card">
+                    <div>Status</div>
+                    <div class="status-indicator">
+                        <div class="status-dot status-${status.color}"></div>
+                        ${status.status}
+                    </div>
+                </div>
+                <div class="status-card">
+                    <div>SpO₂</div>
+                    <div class="status-value" style="color: ${status.spo2 < 94 ? '#e74c3c' : '#2ecc71'}">
+                        ${status.spo2}%
+                    </div>
+                </div>
+                <div class="status-card">
+                    <div>Respiratory Rate</div>
+                    <div class="status-value" style="color: ${status.respiratory_rate > 25 ? '#e74c3c' : '#2ecc71'}">
+                        ${status.respiratory_rate}
+                    </div>
+                </div>
+                <div class="status-card">
+                    <div>Peak Flow</div>
+                    <div class="status-value" style="color: ${status.peak_flow < 300 ? '#e74c3c' : '#2ecc71'}">
+                        ${status.peak_flow}
+                    </div>
+                </div>
+            `;
+            
+            // Update breathing stats
+            document.getElementById('breath-rate').textContent = status.respiratory_rate;
+            document.getElementById('spo2-value').textContent = status.spo2;
+        }
+        
+        // Analyze disease
+        async function analyze(disease) {
+            try {
+                const response = await fetch('/analyze/' + disease, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        sensor_data: currentPatientStatus
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    displayResults(result);
+                } else {
+                    showAlert('Analysis failed: ' + result.error, 'error');
+                }
+            } catch (error) {
+                showAlert('Network error: ' + error.message, 'error');
+            }
+        }
+        
+        // Emergency check
+        async function emergencyCheck() {
+            try {
+                const response = await fetch('/emergency_check', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        sensor_data: currentPatientStatus
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    if (result.alerts.length > 0) {
+                        result.alerts.forEach(alert => {
+                            showAlert(`${alert.type}: ${alert.message} - ${alert.action}`, 'emergency');
+                        });
                     } else {
-                        showAlert('⚠️ Status Check', data.message, data.message.includes('Warning') ? 'warning' : 'success');
+                        showAlert('No emergency conditions detected', 'success');
                     }
-                    
-                    // Update recommendations
-                    document.getElementById('recommendations').innerHTML = 
-                        data.actions.map(action => `<div>• ${action}</div>`).join('');
+                }
+            } catch (error) {
+                showAlert('Emergency check failed: ' + error.message, 'error');
+            }
+        }
+        
+        // Start monitoring
+        async function startMonitoring(pattern) {
+            try {
+                const response = await fetch('/start_monitoring', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ pattern: pattern })
                 });
-        }
-        
-        function updateDiagnosis(diagnosis) {
-            document.getElementById('diagnosis').textContent = diagnosis.primary_diagnosis;
-            document.getElementById('severity').textContent = diagnosis.severity;
-            document.getElementById('confidenceValue').textContent = 
-                Math.round(diagnosis.confidence * 100) + '%';
-            document.getElementById('confidenceBar').style.width = 
-                (diagnosis.confidence * 100) + '%';
-            
-            // Update recommendations
-            if (diagnosis.recommendations) {
-                document.getElementById('recommendations').innerHTML = 
-                    diagnosis.recommendations.map(rec => `<div>• ${rec}</div>`).join('');
-            }
-            
-            currentDiagnosis = diagnosis.primary_diagnosis;
-            currentConfidence = diagnosis.confidence;
-        }
-        
-        function updateSensors(sensorData) {
-            if (sensorData) {
-                document.getElementById('temp').textContent = sensorData.temperature || '--';
-                document.getElementById('humidity').textContent = sensorData.humidity || '--';
-                document.getElementById('airQuality').textContent = sensorData.air_quality || '--';
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    isMonitoring = true;
+                    showAlert('Real-time monitoring started', 'success');
+                }
+            } catch (error) {
+                showAlert('Failed to start monitoring: ' + error.message, 'error');
             }
         }
         
-        function updateWaveform(waveformData) {
-            const time = Array.from({length: waveformData.length}, (_, i) => i);
-            
-            const trace = {
-                x: time,
-                y: waveformData,
-                type: 'scatter',
-                mode: 'lines',
-                line: {color: '#4CC9F0', width: 3},
-                fill: 'tozeroy',
-                fillcolor: 'rgba(76, 201, 240, 0.2)'
-            };
-            
-            const layout = {
-                title: 'Breathing Pattern Waveform',
-                paper_bgcolor: 'rgba(0,0,0,0)',
-                plot_bgcolor: 'rgba(0,0,0,0)',
-                font: {color: '#8ECAE6'},
-                xaxis: {title: 'Time'},
-                yaxis: {title: 'Amplitude', range: [-1, 1]},
-                height: 280,
-                margin: {l: 50, r: 30, t: 40, b: 40}
-            };
-            
-            Plotly.newPlot('waveformViz', [trace], layout);
-        }
-        
-        function updateStatusIndicator(disease) {
-            const indicator = document.getElementById('statusIndicator');
-            
-            if (disease === 'normal') {
-                indicator.className = 'status status-normal';
-            } else if (disease === 'asthma') {
-                indicator.className = 'status status-warning';
-            } else {
-                indicator.className = 'status status-danger';
+        // Stop monitoring
+        async function stopMonitoring() {
+            try {
+                const response = await fetch('/stop_monitoring', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    isMonitoring = false;
+                    showAlert('Monitoring stopped', 'info');
+                }
+            } catch (error) {
+                showAlert('Failed to stop monitoring: ' + error.message, 'error');
             }
         }
         
-        function startRealtimeUpdates() {
-            // Update sensors every 2 seconds
-            setInterval(() => {
-                fetch('/realtime_data')
-                    .then(response => response.json())
-                    .then(data => {
-                        updateSensors(data.sensors);
-                    });
-            }, 2000);
+        // Display analysis results
+        function displayResults(data) {
+            const resultsDiv = document.getElementById('results-content');
+            const recommendationsDiv = document.getElementById('recommendations');
+            
+            // Display results
+            resultsDiv.innerHTML = `
+                <div class="result-item">
+                    <strong>Disease:</strong> ${data.result.disease.toUpperCase()}
+                    <span class="confidence ${data.result.confidence.toLowerCase()}">
+                        ${data.result.confidence} Confidence
+                    </span>
+                </div>
+                <div class="result-item">
+                    <strong>Probability:</strong> ${data.result.probability}%
+                </div>
+                <div class="result-item">
+                    <strong>Time:</strong> ${data.result.timestamp}
+                </div>
+                <div class="result-item">
+                    <strong>Patient:</strong> ${data.patient.name} (Age: ${data.patient.age})
+                </div>
+            `;
+            
+            // Display recommendations
+            recommendationsDiv.innerHTML = `
+                <h4>Recommended Actions:</h4>
+                ${data.recommendations ? data.recommendations.map(rec => 
+                    `<div class="recommendation">${rec}</div>`
+                ).join('') : '<p>No specific recommendations available.</p>'}
+            `;
         }
         
-        function showAlert(title, message, type) {
-            const alertBox = document.getElementById('alertBox');
-            const alertTitle = document.getElementById('alertTitle');
-            const alertMessage = document.getElementById('alertMessage');
+        // Show alert
+        function showAlert(message, type) {
+            const container = document.getElementById('alerts-container');
+            const alertDiv = document.createElement('div');
+            alertDiv.className = 'alert';
+            alertDiv.innerHTML = message;
             
-            // Set colors based on type
-            if (type === 'emergency') {
-                alertBox.style.background = 'linear-gradient(45deg, #FF006E, #FB5607)';
-            } else if (type === 'warning') {
-                alertBox.style.background = 'linear-gradient(45deg, #F4A261, #E76F51)';
-            } else if (type === 'success') {
-                alertBox.style.background = 'linear-gradient(45deg, #2A9D8F, #2E86AB)';
-            } else {
-                alertBox.style.background = 'linear-gradient(45deg, #2E86AB, #4CC9F0)';
-            }
+            container.appendChild(alertDiv);
             
-            alertTitle.textContent = title;
-            alertMessage.textContent = message;
-            alertBox.style.display = 'block';
-            
-            // Auto-dismiss after 5 seconds
+            // Remove alert after 5 seconds
             setTimeout(() => {
-                alertBox.style.display = 'none';
+                alertDiv.remove();
             }, 5000);
         }
         
-        function dismissAlert() {
-            document.getElementById('alertBox').style.display = 'none';
-        }
+        // Socket.io event handlers
+        socket.on('sensor_update', (data) => {
+            // Update sensor grid
+            updateSensorGrid(data.sensor_data);
+            
+            // Update waveform
+            if (waveformChart) {
+                waveformChart.data.datasets[0].data = data.waveform;
+                waveformChart.update('none');
+            }
+            
+            // Update patient status
+            updatePatientStatus(data.patient_status);
+        });
         
-        // Create initial waveform
-        function createInitialWaveform() {
-            const time = Array.from({length: 100}, (_, i) => i);
-            const wave = time.map(t => 0.3 * Math.sin(t * 0.1));
-            updateWaveform(wave);
-        }
+        socket.on('emergency_alert', (data) => {
+            data.alerts.forEach(alert => {
+                showAlert(`🚨 ${alert.type}: ${alert.message} - ${alert.action}`, 'emergency');
+            });
+        });
         
-        // Initialize
-        createInitialWaveform();
+        socket.on('connection_response', (data) => {
+            console.log('Connected to server:', data.message);
+        });
+        
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', () => {
+            initWaveformChart();
+            
+            // Initialize with default data
+            const defaultData = {
+                temperature: 36.6,
+                humidity: 45,
+                air_quality: 50,
+                peak_flow: 400,
+                heart_rate: 72,
+                fev1_fvc: 0.75,
+                spo2: 97,
+                breathing_rate: 16
+            };
+            
+            updateSensorGrid(defaultData);
+            updatePatientStatus({
+                status: "Stable",
+                color: "stable",
+                spo2: 97,
+                respiratory_rate: 16,
+                peak_flow: 400
+            });
+        });
     </script>
 </body>
 </html>
